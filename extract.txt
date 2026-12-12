@@ -1,0 +1,7 @@
+TEST ONLY - not a real GA6 answer.
+Values read from a local sample chart (sample_chart.html) to test the publishing pipeline.
+Method: open the chart in headless Chromium (Playwright), look for chart data in the page
+(Chart.js/ECharts/Highcharts/Plotly/D3 data, data-* attributes), and if values only appear on hover,
+sweep the mouse across the plot column by column and record each tooltip (e.g. 'D01: $12,345'),
+then convert to whole-dollar integers keyed by date code.
+Code: chart_browser.py (open_chart, hover_sweep, page_js) and github_publish.py (one commit via Git Data API).
