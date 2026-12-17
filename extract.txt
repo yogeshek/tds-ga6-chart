@@ -1,5 +1,1 @@
-1. Open the assigned chart in a browser (Playwright).
-2. Click each date button in turn.
-3. The exact value appears as a picture, so screenshot the status area at 2x zoom.
-4. Read the digits with a vision model until two readings agree.
-5. Publish the assignment ID and all values in report.json.
+Opened the chart page and read the assignment ID and date codes (D01 to D06) from page text and aria-labels. The revenue values only appear in tooltips on hover over chart bars, which is a single canvas element with no data in page or global JS objects. Used hover_sweep with small step size (1 pixel) to sweep mouse from left to right over the chart and captured all tooltip lines. Filtered out non-revenue text ('Week'). Extracted exact whole dollar revenue values for all dates seen in the order D01 to D06. The final values are: D01=8797, D02=12293, D03=7863, D04=10510, D05=8513, D06=12966. This method can be repeated using the provided hover_sweep tool or manual mouse hover on the interactive chart canvas.
