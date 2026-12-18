@@ -1,9 +1,11 @@
-1. Open the chart URL with open_chart function.
-2. Inspect the page text and found_data to get assignment ID and date codes: 3f2644fa4f3fa2d4ab986d0c, dates D01 to D12.
-3. Interaction method: The chart uses a canvas and draws bars for each date, the exact revenue values are not in text on page but encoded in a JS points array found in page_js code.
-4. Using page_js, extracted the points array from the page script where each date label has a 'bucket' value.
-5. The vertical axis uses bucket units where y=310 - bucket*13, representing revenue; axis labels suggest each bucket corresponds to 1000 dollars.
-6. Calculated revenue = bucket * 1000 for each date.
-7. Published the exact revenue values as integers mapped to date codes.
+Opened the chart at the given URL using a headless browser (functions.open_chart). Extracted the assignment ID as '9a7f9af4ff933cc9b37004f2' and the date codes D01 to D12 from the page text and dataset.
 
-This method can be fully reproduced by extracting the points array from page JS and applying the bucket-to-revenue formula.
+Found the chart points data embedded in page JavaScript as an array of objects with 'label' and 'bucket' properties representing the date code and relative bucket value respectively.
+
+The vertical pixel scale relates the bucket value to revenue: Y = 310 - bucket*13, axis labels increment by 25,000 for every 65 pixels, so revenue = bucket * 13 * (25000/65).
+
+Computed exact revenue values for all 12 date codes by this formula and rounded to nearest integer.
+
+Values obtained as whole-dollar integers and published with assignment and date code keys.
+
+This method is exact, reproducible by accessing the JavaScript variable 'points' on the page, applying the documented formula, without any hover_sweep needed.
